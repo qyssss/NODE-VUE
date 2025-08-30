@@ -1,0 +1,29 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "serve": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^2.0.0-beta.1",
+    "chatgpt": "^5.2.5",
+    "cors": "^2.8.5",
+    "express": "^5.0.0-beta.1",
+    "global-tunnel-ng": "^2.7.1",
+    "https-proxy-agent": "^7.0.4",
+    "inflection": "^2.0.1",
+    "ioredis": "^5.3.2",
+    "jsonwebtoken": "^9.0.0",
+    "mongoose": "^7.3.0",
+    "multer": "^1.4.5-lts.1",
+    "node-fetch": "^3.3.2",
+    "require-all": "^3.0.0"
+  }
+}

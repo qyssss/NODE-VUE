@@ -1,0 +1,72 @@
+@startuml
+' 设置布局方向为从上到下
+left to right direction
+
+actor 管理员 as admin
+rectangle "后台管理系统" {
+usecase "登录" as login
+usecase (提示用户重新登录) as relogin 
+usecase (提示输入正确信息) as loginerr
+
+
+package "首页管理" {
+  usecase "管理分类" as UC1
+  usecase "管理文章" as UC2
+  usecase "管理轮播图" as UC3
+  usecase "管理资源" as UC4
+  usecase (设置二级分类) as UC15
+  usecase (上传图片) as UC16
+
+}
+
+package "教学管理" {
+  usecase "管理课程" as UC6
+  usecase "管理教师" as UC7
+  usecase "管理学生" as UC8
+  usecase "管理音频" as UC9
+  usecase "管理题目" as UC10
+  usecase (上传音频) as UC17
+}
+
+package "用户管理" {
+  usecase "管理用户" as UC11
+}
+
+admin --> UC1
+admin --> UC2
+admin --> UC3
+admin --> UC4
+admin --> UC6
+admin --> UC7
+admin --> UC8
+admin --> UC9
+admin --> UC10
+admin --> UC11
+
+UC1 ..> login : <<include>>
+UC2 ..> login : <<include>>
+UC3 ..> login : <<include>>
+UC4 ..> login : <<include>>
+UC6 ..> login : <<include>>
+UC7 ..> login : <<include>>
+UC8 ..> login : <<include>>
+UC9 ..> login : <<include>>
+UC10 ..> login : <<include>>
+UC11 ..> login : <<include>>
+
+UC1 <.. UC15 : <<extend>>
+UC3 ..> UC16 : <<include>>
+UC9 ..> UC17 : <<include>>
+
+login <.. relogin : <<extend>>
+note right of relogin
+condition:
+token过期
+end note
+login <.. loginerr : <<extend>>
+note right of loginerr
+condition:
+账号或密码错误
+end note
+
+@enduml
